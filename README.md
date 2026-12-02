@@ -1,7 +1,7 @@
 # Unreal Engine PopcornFX Examples Project
 
 **Unreal Engine** project to showcase **PopcornFX** plugin features.
-* **PopcornFX:** `v2.25.2`
+* **PopcornFX:** `v2.26.0`
 * **Unreal Engine:** `5.6`, `5.7` and `5.8`
 
 This example project presents integration features of PopcornFX into Unreal Engine. It does not present the full range of PopcornFX features.
