@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CParticleEffect	$D857A09F
 {
 	LayerGraph = "$9154DFA0";
@@ -43,6 +43,7 @@ CEditorAssetEffect	$4B933A29
 	Camera3Orientation = float3(0.0000000e+00, 0.0000000e+00, 0.0000000e+00);
 	Camera3Fov = 9.0000000e+01;
 	Backdrops_Scene = "$00269EC3";
+	Backdrops_SpawnRig = "$26BCF64D";
 }
 CParticleNodeGraph	$9154DFA0
 {
@@ -592,6 +593,7 @@ CEditorBackdropList	$00269EC3
 		"$347F3BAA",
 		"$ABC653E3",
 	};
+	RootKind = Scene;
 }
 CEditorBackdropBackground	$69D57342
 {
@@ -613,6 +615,7 @@ CEditorBackdropMesh	$CF880096
 }
 CEditorBackdropDirectionalLight	$C9F5C011
 {
+	LocalOrientation = float3(0.0000000e+00, -0.0000000e+00, 4.4999992e+01);
 }
 CEditorBackdropSound	$B34D67A8
 {
@@ -1290,4 +1293,15 @@ CEditorBackdropFrameExporter	$ABC653E3
 CEditorBackdropSpotLight	$DC06BEE2
 {
 	Enabled = false;
+	LocalPosition = float3(0.0000000e+00, 5.0000000e+00, 0.0000000e+00);
+}
+CEditorBackdropList	$26BCF64D
+{
+	Children = {
+		"$20797C94",
+	};
+	RootKind = SpawnRig;
+}
+CEditorBackdropEffect	$20797C94
+{
 }

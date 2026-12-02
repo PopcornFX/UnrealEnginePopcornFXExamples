@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CParticleEffect	$6B70D015
 {
 	LayerGraph = "$81861AB7";
@@ -57,6 +57,7 @@ CEditorAssetEffect	$96CD1EC2
 	Camera3Orientation = float3(0.0000000e+00, 0.0000000e+00, 0.0000000e+00);
 	Camera3Fov = 9.0000000e+01;
 	Backdrops_Scene = "$00269EC3";
+	Backdrops_SpawnRig = "$200E5E3D";
 }
 CParticleNodeGraph	$42E16C02
 {
@@ -1141,9 +1142,9 @@ CParticleNodeTemplate	$7D2AE2D5
 		"$2C0DE2B2",
 		"$88BEBF83",
 		"$CAA7A66B",
+		"$61A40230",
 		"$F78DFE5D",
 		"$9081D563",
-		"$61A40230",
 		"$58E75F12",
 		"$E90E4DD8",
 		"$AAE92D5C",
@@ -2182,9 +2183,9 @@ CParticleNodeTemplate	$2B3C4B36
 		"$986A142F",
 		"$4019A5A5",
 		"$D7970B18",
+		"$17350573",
 		"$F3761F1E",
 		"$44471DDC",
-		"$17350573",
 		"$B424AC11",
 		"$EE6FD667",
 		"$8AC7ADDB",
@@ -7647,9 +7648,9 @@ CParticleNodeTemplate	$CA78875B
 		"$DABE5CE0",
 		"$63C6F43F",
 		"$0B2F8030",
+		"$699C6493",
 		"$2FC3CD23",
 		"$6AF41363",
-		"$699C6493",
 		"$49397DDE",
 		"$79BE547E",
 		"$FA1A952C",
@@ -11234,6 +11235,7 @@ CEditorBackdropList	$00269EC3
 		"$347F3BAA",
 		"$93476353",
 	};
+	RootKind = Scene;
 }
 CEditorBackdropBackground	$69D57342
 {
@@ -11256,6 +11258,7 @@ CEditorBackdropMesh	$CF880096
 }
 CEditorBackdropDirectionalLight	$C9F5C011
 {
+	LocalOrientation = float3(0.0000000e+00, -0.0000000e+00, 4.4999992e+01);
 }
 CEditorBackdropSound	$B34D67A8
 {
@@ -11521,6 +11524,7 @@ CEditorBackdropFrameExporter	$93476353
 CEditorBackdropSpotLight	$F2BC4B12
 {
 	Enabled = false;
+	LocalPosition = float3(0.0000000e+00, 5.0000000e+00, 0.0000000e+00);
 }
 CParticleNodePinIn	$9081D563
 {
@@ -12155,9 +12159,9 @@ CParticleNodeTemplate	$AFA66037
 		"$7D241673",
 		"$6CAA9DD3",
 		"$FB8C6D40",
+		"$A0522256",
 		"$3D0FAFDA",
 		"$DC6F2388",
-		"$A0522256",
 		"$E433EA53",
 		"$22AD4CC0",
 		"$AD0FDD37",
@@ -13755,4 +13759,14 @@ CParticleNodePinOut	$E491EAD6
 	ConnectedPins = {
 		"$A30A6416",
 	};
+}
+CEditorBackdropList	$200E5E3D
+{
+	Children = {
+		"$49220B44",
+	};
+	RootKind = SpawnRig;
+}
+CEditorBackdropEffect	$49220B44
+{
 }

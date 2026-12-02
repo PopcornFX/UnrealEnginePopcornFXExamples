@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CParticleEffect	$6B70D015
 {
 	LayerGraph = "$81861AB7";
@@ -219,6 +219,7 @@ CEditorAssetEffect	$0FB78BF6
 	Camera3Orientation = float3(0.0000000e+00, 0.0000000e+00, 0.0000000e+00);
 	Camera3Fov = 9.0000000e+01;
 	Backdrops_Scene = "$00269EC3";
+	Backdrops_SpawnRig = "$F551587E";
 }
 CParticleNodeGraph	$0798FEE6
 {
@@ -17614,6 +17615,7 @@ CEditorBackdropList	$00269EC3
 		"$347F3BAA",
 		"$029B091C",
 	};
+	RootKind = Scene;
 }
 CEditorBackdropBackground	$69D57342
 {
@@ -17636,6 +17638,7 @@ CEditorBackdropMesh	$CF880096
 }
 CEditorBackdropDirectionalLight	$C9F5C011
 {
+	LocalOrientation = float3(0.0000000e+00, -0.0000000e+00, 4.4999992e+01);
 }
 CEditorBackdropSound	$B34D67A8
 {
@@ -21978,6 +21981,7 @@ CEditorBackdropFrameExporter	$029B091C
 CEditorBackdropSpotLight	$1057900F
 {
 	Enabled = false;
+	LocalPosition = float3(0.0000000e+00, 5.0000000e+00, 0.0000000e+00);
 }
 CParticleNodeGraph	$E7C91C42
 {
@@ -37422,7 +37426,7 @@ CParticleNodeGraph	$C05B6476
 CParticleNodeTemplateExport	$B4C34E12
 {
 	Description = {
-		"@eng:Projected vector, lying on the surface of the plane.",
+		"@eng:Distance between `ValueA` and `ValueB`",
 	};
 	InputPins = {
 		"$CB9DDFEA",
@@ -37444,7 +37448,7 @@ CParticleNodePinIn	$CB9DDFEA
 CParticleNodeTemplateExport	$E9D46013
 {
 	Description = {
-		"@eng:3D vector to project",
+		"@eng:First point",
 	};
 	InputPins = {
 		"$D0C86B80",
@@ -37520,7 +37524,7 @@ CParticleNodePinOut	$8A9132DE
 CParticleNodeTemplateExport	$F7A0C597
 {
 	Description = {
-		"@eng:3D vector to project",
+		"@eng:Second point",
 	};
 	InputPins = {
 		"$7F71CD7C",
@@ -37580,6 +37584,9 @@ CParticleNodePinOut	$F3582DCD
 }
 CParticleNodeTemplateExport	$CFA1CB77
 {
+	Description = {
+		"@eng:Type of distance to compute",
+	};
 	InputPins = {
 		"$D7C9455B",
 	};
@@ -37646,6 +37653,9 @@ CParticleNodePinOut	$BA4BC4F9
 }
 CParticleNodeTemplateExport	$CD953387
 {
+	Description = {
+		"@eng:Minkowski exponent.<ul>\\n<li>`k = 1`: Manhattan distance</li>\\n<li>`k = 2`: Euclidean distance</li>\\n<li>`k < inf`: Chebyshev distance</li>\\n</ul>\\nThe output of the node is undefined if `k` is set to `inf`, as it will lead internally to a `pow(x, inf)` fed back into a `pow(x, 0)`.",
+	};
 	InputPins = {
 		"$09AD548F",
 	};
@@ -41756,4 +41766,14 @@ CParticleNodePinIn	$05D2C854
 	ConnectedPins = {
 		"$DC331BDE",
 	};
+}
+CEditorBackdropList	$F551587E
+{
+	Children = {
+		"$0B148219",
+	};
+	RootKind = SpawnRig;
+}
+CEditorBackdropEffect	$0B148219
+{
 }

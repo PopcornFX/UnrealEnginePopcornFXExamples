@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CParticleEffect	$6B70D015
 {
 	LayerGraph = "$81861AB7";
@@ -41,6 +41,7 @@ CEditorAssetEffect	$41EED1A4
 	Camera3Orientation = float3(0.0000000e+00, 0.0000000e+00, 0.0000000e+00);
 	Camera3Fov = 9.0000000e+01;
 	Backdrops_Scene = "$69D57342";
+	Backdrops_SpawnRig = "$F551587E";
 }
 CParticleAttributeList	$B660FBF9
 {
@@ -145,6 +146,7 @@ CParticleNodeTemplate	$5A5BD1DE
 	WorkspacePosition = int2(726, -264);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$94DB7335
 {
@@ -323,6 +325,7 @@ CEditorBackdropList	$69D57342
 		"$0A554EB5",
 		"$F2BC4B12",
 	};
+	RootKind = Scene;
 }
 CEditorBackdropBackground	$F57D922D
 {
@@ -347,8 +350,8 @@ CEditorBackdropMesh	$C9F5C011
 }
 CEditorBackdropDirectionalLight	$B34D67A8
 {
-	Direction = float3(1.0000000e+00, -1.0000000e+00, -5.0000000e-01);
 	Intensity = 3.0000001e-01;
+	LocalOrientation = float3(1.9653824e+01, -7.6622567e+00, 4.2273689e+01);
 }
 CEditorBackdropSound	$28CECB8B
 {
@@ -747,6 +750,7 @@ CParticleNodeTemplate	$C9A73982
 	WorkspacePosition = int2(352, -264);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$99A29A86
 {
@@ -1857,6 +1861,7 @@ CParticleNodeTemplate	$3F8BDA91
 	WorkspacePosition = int2(352, 242);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$9C5930DF
 {
@@ -2138,6 +2143,7 @@ CEditorBackdropFrameExporter	$F2BC4B12
 CEditorBackdropSpotLight	$00269EC3
 {
 	Enabled = false;
+	LocalPosition = float3(0.0000000e+00, 5.0000000e+00, 0.0000000e+00);
 }
 CParticleNodePinIn	$ECF3E10C
 {
@@ -3285,6 +3291,7 @@ CParticleNodeTemplate	$705C2FFC
 	WorkspacePosition = int2(352, 0);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$F9201B5E
 {
@@ -4570,6 +4577,7 @@ CParticleNodeTemplate	$C7D2344A
 	WorkspacePosition = int2(352, 440);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$B1F42DCD
 {
@@ -6018,4 +6026,14 @@ CParticleNodePinIn	$42320C5C
 	Owner = "$B5928761";
 	BaseType = int;
 	ValueI = int4(3, 0, 0, 0);
+}
+CEditorBackdropList	$F551587E
+{
+	Children = {
+		"$0B148219",
+	};
+	RootKind = SpawnRig;
+}
+CEditorBackdropEffect	$0B148219
+{
 }

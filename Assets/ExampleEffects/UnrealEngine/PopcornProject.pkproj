@@ -1,4 +1,4 @@
-Version = 2.25.0.27469;
+Version = 2.26.0.29350;
 CProjectSettings	$D857A09F
 {
 	General = "$35A36C4E";
@@ -10,6 +10,7 @@ CProjectSettings	$D857A09F
 	Budgets = "$D279714D";
 	Baking = "$5F621394";
 	Editor = "$41E5AFE7";
+	PerfProfiles = "$1A05FF77";
 	Rendering = "$DBE780E4";
 	Documentation = "$2909A531";
 }
@@ -101,6 +102,9 @@ CProjectSettingsAssets	$4ADE8DE2
 		"pksc",
 		"pksx",
 	};
+	SceneExtensions = {
+		"pkst",
+	};
 	FontExtensions = {
 		"ttf",
 		"otf",
@@ -121,6 +125,11 @@ CProjectSettingsAssets	$4ADE8DE2
 	};
 	RendererInterfaceExtensions = {
 		"pkri",
+	};
+	ExternalExtensions = {
+		"json",
+		"sbsar",
+		"py",
 	};
 	VideoExtensions = {
 		"mp4",
@@ -223,4 +232,53 @@ CEditorProject	$AF0F155D
 CProjectSettingsRendering	$DBE780E4
 {
 	ToneMappingType = PopcornFX;
+}
+CProjectSettingsPerfProfiles	$1A05FF77
+{
+	Profiles = {
+		"$78A74806",
+		"$AF09E441",
+		"$0C954798",
+		"$B4F3323B",
+	};
+}
+CProjectSettingsPerfProfileItem	$78A74806
+{
+	Name = "Console (gen9)";
+	Description = "PS5 / Xbox Series.";
+	WorkerCount = 4;
+	UseHyperthreads = false;
+	CPUFeatures = AVX2;
+	CPUTimeScale = 1.0000000e+00;
+	GPUTimeScale = 1.0000000e+00;
+}
+CProjectSettingsPerfProfileItem	$AF09E441
+{
+	Name = "Console (gen8)";
+	Description = "PS4 / Xbox One.";
+	WorkerCount = 4;
+	UseHyperthreads = false;
+	CPUFeatures = AVX_FMA;
+	CPUTimeScale = 1.0000000e+00;
+	GPUTimeScale = 1.0000000e+00;
+}
+CProjectSettingsPerfProfileItem	$0C954798
+{
+	Name = "Console (handheld)";
+	Description = "Switch-class ARM target.";
+	WorkerCount = 3;
+	UseHyperthreads = false;
+	CPUFeatures = Baseline;
+	CPUTimeScale = 1.0000000e+00;
+	GPUTimeScale = 1.0000000e+00;
+}
+CProjectSettingsPerfProfileItem	$B4F3323B
+{
+	Name = "Mobile";
+	Description = "Mid-range mobile ARM target.";
+	WorkerCount = 2;
+	UseHyperthreads = false;
+	CPUFeatures = Baseline;
+	CPUTimeScale = 1.0000000e+00;
+	GPUTimeScale = 1.0000000e+00;
 }

@@ -1,0 +1,9 @@
+Version = 2.26.0.29350;
+CAssetGeneratorTexture_RenderCapture	$D857A09F
+{
+	Description = {
+		"@eng:A flipbook texture captured from a particle effect",
+	};
+	Dimensions = uint3(1024, 1024, 1);
+	Format = BGRA8_sRGB;
+}

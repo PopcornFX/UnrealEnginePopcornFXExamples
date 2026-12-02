@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CEngineRendererInterface	$6B70D015
 {
 	InterfaceName = "Default features";
@@ -954,7 +954,7 @@ CParticleNodePinIn	$FF1A9FAF
 CParticleNodeTemplateExport	$371F2116
 {
 	Description = {
-		"@eng:Texture map used as the alpha remap lookup.\\nThe <c>X</c> lookup coordinate is the diffuse texture alpha.\\nThe <c>Y</c> lookup coordinate is the <c>AlphaRemapCursor</c> value.",
+		"@eng:Texture map used as the alpha remap lookup.\\nThe <c>X</c> lookup coordinate is the diffuse texture alpha.\\nThe <c>Y</c> lookup coordinate is the <c>AlphaRemap.Cursor</c> value.",
 	};
 	InputPins = {
 		"$371F211F",
@@ -986,7 +986,7 @@ CParticleNodeTemplateExport	$C861FC98
 	OutputPins = {
 		"$6964ADB3",
 	};
-	ExportedName = "AlphaRemap.AlphaRemapCursor";
+	ExportedName = "AlphaRemap.Cursor";
 	ExportedType = float;
 	Type = Input;
 	VisibleByDefault = true;

@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CParticleEffect	$6B70D015
 {
 	LayerGraph = "$81861AB7";
@@ -159,6 +159,7 @@ CEditorAssetEffect	$0FB78BF6
 	Camera3Orientation = float3(0.0000000e+00, 0.0000000e+00, 0.0000000e+00);
 	Camera3Fov = 9.0000000e+01;
 	Backdrops_Scene = "$00269EC3";
+	Backdrops_SpawnRig = "$F551587E";
 }
 CParticleNodeScript	$D1AFAA07
 {
@@ -14538,6 +14539,7 @@ CEditorBackdropList	$00269EC3
 		"$347F3BAA",
 		"$029B091C",
 	};
+	RootKind = Scene;
 }
 CEditorBackdropBackground	$69D57342
 {
@@ -14560,6 +14562,7 @@ CEditorBackdropMesh	$CF880096
 }
 CEditorBackdropDirectionalLight	$C9F5C011
 {
+	LocalOrientation = float3(0.0000000e+00, -0.0000000e+00, 4.4999992e+01);
 }
 CEditorBackdropSound	$B34D67A8
 {
@@ -19193,7 +19196,7 @@ HitPCoords = result.xyz;
 Intersects = isfinite(HitDistance);
 
 HitPosition = RayStart + RayDir * select(RayLength, HitDistance, Intersects);
-HitNormal = Shape.sampleNormal(HitPCoords);
+HitNormal = Shape.sampleSurfaceNormal(HitPCoords);
 ";
 }
 CParticleNodePinIn	$8B31872E
@@ -19544,6 +19547,7 @@ CParticleNodePinOut	$E2A56C0F
 CEditorBackdropSpotLight	$1057900F
 {
 	Enabled = false;
+	LocalPosition = float3(0.0000000e+00, 5.0000000e+00, 0.0000000e+00);
 }
 CParticleNodePinIn	$E8CF5998
 {
@@ -28832,11 +28836,7 @@ CParticleNodeGraph	$ECF81A02
 		"$EBD26910",
 		"$991B4ECB",
 		"$7BBE1247",
-		"$707DFF1A",
-		"$FD665DDB",
 		"$777B1FA0",
-		"$BEF56E3C",
-		"$107DAB4C",
 		"$D162507F",
 		"$C03FA337",
 		"$052974F8",
@@ -28845,6 +28845,9 @@ CParticleNodeGraph	$ECF81A02
 		"$48B7777B",
 		"$5ED4E06C",
 		"$C3929087",
+		"$F13EA40F",
+		"$EF9E5635",
+		"$281FB27B",
 	};
 	WorkspaceZoom = -4;
 	Collapsed = true;
@@ -28894,7 +28897,7 @@ CParticleNodeCompare	$B9082512
 	OutputPins = {
 		"$A7E99C2F",
 	};
-	WorkspacePosition = int2(990, -308);
+	WorkspacePosition = int2(924, -308);
 	Operation = NotEqual;
 }
 CParticleNodePinIn	$86C742DD
@@ -28929,7 +28932,7 @@ CParticleNodeArithmetic	$8BD2D90D
 	OutputPins = {
 		"$329735F9",
 	};
-	WorkspacePosition = int2(1254, -396);
+	WorkspacePosition = int2(1188, -396);
 	Operation = Or;
 }
 CParticleNodePinIn	$132FF7B0
@@ -29039,7 +29042,7 @@ CParticleNodeTemplateExport	$F69CCAD0
 	InputPins = {
 		"$FCDEF497",
 	};
-	WorkspacePosition = int2(1518, -176);
+	WorkspacePosition = int2(1452, -176);
 	ExportedName = "Coords";
 	ExportedType = int4;
 	Type = Output;
@@ -29105,7 +29108,7 @@ CParticleNodeTemplateExport	$128967A5
 	InputPins = {
 		"$0DA60131",
 	};
-	WorkspacePosition = int2(1518, -396);
+	WorkspacePosition = int2(1452, -396);
 	ExportedName = "InBounds";
 	ExportedType = bool;
 	Type = Output;
@@ -29442,7 +29445,7 @@ CParticleNodeIf	$EBD26910
 	OutputPins = {
 		"$41D8EB58",
 	};
-	WorkspacePosition = int2(352, 44);
+	WorkspacePosition = int2(528, 44);
 }
 CParticleNodePinIn	$50BD37FD
 {
@@ -29457,7 +29460,7 @@ CParticleNodePinIn	$D0E75B46
 	SelfName = "Value";
 	Owner = "$EBD26910";
 	ConnectedPins = {
-		"$296B3AEF",
+		"$804C7E76",
 	};
 }
 CParticleNodePinIn	$A54FF794
@@ -29473,7 +29476,7 @@ CParticleNodePinOut	$41D8EB58
 	SelfName = "Value";
 	Owner = "$EBD26910";
 	ConnectedPins = {
-		"$A5329CFD",
+		"$99F258C3",
 	};
 }
 CParticleNodeArithmetic	$991B4ECB
@@ -29485,14 +29488,14 @@ CParticleNodeArithmetic	$991B4ECB
 	OutputPins = {
 		"$B811CE6A",
 	};
-	WorkspacePosition = int2(88, 132);
+	WorkspacePosition = int2(264, 132);
 }
 CParticleNodePinIn	$D72B7C54
 {
 	SelfName = "Value";
 	Owner = "$991B4ECB";
 	ConnectedPins = {
-		"$296B3AEF",
+		"$804C7E76",
 	};
 }
 CParticleNodePinIn	$1823F174
@@ -29513,6 +29516,9 @@ CParticleNodePinOut	$B811CE6A
 }
 CParticleNodeCompare	$7BBE1247
 {
+	CustomName = {
+		"@eng:>= 0",
+	};
 	InputPins = {
 		"$1FDFCC51",
 		"$4B1FBB7C",
@@ -29520,7 +29526,7 @@ CParticleNodeCompare	$7BBE1247
 	OutputPins = {
 		"$CF2C9CCC",
 	};
-	WorkspacePosition = int2(88, 0);
+	WorkspacePosition = int2(264, 44);
 	Operation = GreaterOrEqual;
 }
 CParticleNodePinIn	$1FDFCC51
@@ -29528,13 +29534,14 @@ CParticleNodePinIn	$1FDFCC51
 	SelfName = "Value";
 	Owner = "$7BBE1247";
 	ConnectedPins = {
-		"$31700E9C",
+		"$804C7E76",
 	};
 }
 CParticleNodePinIn	$4B1FBB7C
 {
 	SelfName = "ValueB";
 	Type = float;
+	Visible = false;
 	Owner = "$7BBE1247";
 }
 CParticleNodePinOut	$CF2C9CCC
@@ -29545,73 +29552,6 @@ CParticleNodePinOut	$CF2C9CCC
 		"$50BD37FD",
 	};
 }
-CParticleNodePassThrough	$707DFF1A
-{
-	InputPins = {
-		"$42AC888C",
-	};
-	OutputPins = {
-		"$296B3AEF",
-	};
-	WorkspacePosition = int2(-22, 110);
-}
-CParticleNodePinIn	$42AC888C
-{
-	SelfName = "Value";
-	Owner = "$707DFF1A";
-	ConnectedPins = {
-		"$77AFF4BD",
-	};
-}
-CParticleNodePinOut	$296B3AEF
-{
-	SelfName = "Value";
-	Owner = "$707DFF1A";
-	ConnectedPins = {
-		"$D0E75B46",
-		"$D72B7C54",
-	};
-}
-CParticleNodeArithmetic	$FD665DDB
-{
-	CustomName = {
-		"@eng:Wrap",
-	};
-	InputPins = {
-		"$A5329CFD",
-		"$F2EF9803",
-	};
-	OutputPins = {
-		"$53F89213",
-	};
-	WorkspacePosition = int2(616, 44);
-	Operation = Mod;
-}
-CParticleNodePinIn	$A5329CFD
-{
-	SelfName = "Value";
-	Owner = "$FD665DDB";
-	ConnectedPins = {
-		"$41D8EB58",
-	};
-}
-CParticleNodePinIn	$F2EF9803
-{
-	SelfName = "ValueB";
-	Owner = "$FD665DDB";
-	ConnectedPins = {
-		"$16A43EB6",
-	};
-}
-CParticleNodePinOut	$53F89213
-{
-	SelfName = "Value";
-	Owner = "$FD665DDB";
-	ConnectedPins = {
-		"$870CB6B6",
-		"$9E22CE73",
-	};
-}
 CParticleNodePassThrough	$777B1FA0
 {
 	InputPins = {
@@ -29620,14 +29560,14 @@ CParticleNodePassThrough	$777B1FA0
 	OutputPins = {
 		"$1388F4C2",
 	};
-	WorkspacePosition = int2(-44, 286);
+	WorkspacePosition = int2(132, 286);
 }
 CParticleNodePinIn	$148B25B6
 {
 	SelfName = "Value";
 	Owner = "$777B1FA0";
 	ConnectedPins = {
-		"$CF5138CB",
+		"$8236F55A",
 	};
 }
 CParticleNodePinOut	$1388F4C2
@@ -29636,60 +29576,6 @@ CParticleNodePinOut	$1388F4C2
 	Owner = "$777B1FA0";
 	ConnectedPins = {
 		"$1823F174",
-		"$2C8FD862",
-	};
-}
-CParticleNodePassThrough	$BEF56E3C
-{
-	InputPins = {
-		"$2C8FD862",
-	};
-	OutputPins = {
-		"$16A43EB6",
-	};
-	WorkspacePosition = int2(418, 286);
-}
-CParticleNodePinIn	$2C8FD862
-{
-	SelfName = "Value";
-	Owner = "$BEF56E3C";
-	ConnectedPins = {
-		"$1388F4C2",
-	};
-}
-CParticleNodePinOut	$16A43EB6
-{
-	SelfName = "Value";
-	Owner = "$BEF56E3C";
-	ConnectedPins = {
-		"$F2EF9803",
-	};
-}
-CParticleNodePassThrough	$107DAB4C
-{
-	InputPins = {
-		"$4D99C12E",
-	};
-	OutputPins = {
-		"$31700E9C",
-	};
-	WorkspacePosition = int2(-44, -110);
-}
-CParticleNodePinIn	$4D99C12E
-{
-	SelfName = "Value";
-	Owner = "$107DAB4C";
-	ConnectedPins = {
-		"$77AFF4BD",
-	};
-}
-CParticleNodePinOut	$31700E9C
-{
-	SelfName = "Value";
-	Owner = "$107DAB4C";
-	ConnectedPins = {
-		"$1FDFCC51",
-		"$C80B2662",
 	};
 }
 CParticleNodePassThrough	$D162507F
@@ -29736,7 +29622,7 @@ CParticleNodePick	$C03FA337
 	OutputPins = {
 		"$1F1403CB",
 	};
-	WorkspacePosition = int2(990, -176);
+	WorkspacePosition = int2(924, -176);
 	InputCount = 4;
 }
 CParticleNodePinIn	$4D49BB2D
@@ -29754,7 +29640,7 @@ CParticleNodePinIn	$870CB6B6
 	Type = int;
 	Owner = "$C03FA337";
 	ConnectedPins = {
-		"$53F89213",
+		"$16E4C231",
 	};
 }
 CParticleNodePinOut	$1F1403CB
@@ -29900,7 +29786,7 @@ CParticleNodePassThrough	$41BC378F
 	OutputPins = {
 		"$77AFF4BD",
 	};
-	WorkspacePosition = int2(-220, -110);
+	WorkspacePosition = int2(-198, -110);
 }
 CParticleNodePinIn	$AEC123FD
 {
@@ -29915,8 +29801,8 @@ CParticleNodePinOut	$77AFF4BD
 	SelfName = "Value";
 	Owner = "$41BC378F";
 	ConnectedPins = {
-		"$4D99C12E",
-		"$42AC888C",
+		"$C94739B6",
+		"$C80B2662",
 	};
 }
 CParticleNodePassThrough	$48B7777B
@@ -29961,7 +29847,7 @@ CParticleNodePinIn	$C80B2662
 	SelfName = "Value";
 	Owner = "$5ED4E06C";
 	ConnectedPins = {
-		"$31700E9C",
+		"$77AFF4BD",
 	};
 }
 CParticleNodePinOut	$34CB45F2
@@ -30497,7 +30383,7 @@ CParticleNodePinIn	$9E22CE73
 	Type = int;
 	Owner = "$C03FA337";
 	ConnectedPins = {
-		"$53F89213",
+		"$16E4C231",
 	};
 }
 CParticleNodePinIn	$E35C5139
@@ -30531,8 +30417,8 @@ CParticleNodePinOut	$CF5138CB
 	SelfName = "Value";
 	Owner = "$C3929087";
 	ConnectedPins = {
-		"$148B25B6",
 		"$F4B6BCFF",
+		"$DB67E8D9",
 	};
 }
 CParticleNodeTemplate	$4F2E41BA
@@ -37790,7 +37676,7 @@ CParticleNodeTemplateExport	$0AB47532
 	ExportedName = "QuerySize";
 	ExportedTypeMask = 480;
 	Type = Input;
-	Order = 1;
+	Order = 11;
 	VisibleByDefault = true;
 	CategoryName = {
 		"@eng:Query",
@@ -37884,6 +37770,7 @@ CParticleNodeTemplateExport	$13D36A9B
 	ExportedName = "Mode";
 	ExportedType = int;
 	Type = Input;
+	Order = 10;
 	CategoryName = {
 		"@eng:Query",
 	};
@@ -37948,9 +37835,9 @@ CParticleNodeTemplate	$9E21A012
 	InputPins = {
 		"$16CAD49E",
 		"$17F22F6E",
+		"$05275351",
 		"$E4D39C31",
 		"$64279997",
-		"$05275351",
 	};
 	OutputPins = {
 		"$FE36F279",
@@ -43338,4 +43225,109 @@ CParticleNodeAnnotation	$4A50F171
 	};
 	WorkspacePosition = int2(-704, 1166);
 	SelfSize = int2(1496, 374);
+}
+CEditorBackdropList	$F551587E
+{
+	Children = {
+		"$0B148219",
+	};
+	RootKind = SpawnRig;
+}
+CEditorBackdropEffect	$0B148219
+{
+}
+CParticleNodeArithmetic	$F13EA40F
+{
+	CustomName = {
+		"@eng:Wrap",
+	};
+	InputPins = {
+		"$C94739B6",
+		"$84C6C7AB",
+	};
+	OutputPins = {
+		"$804C7E76",
+	};
+	WorkspacePosition = int2(0, 88);
+	Operation = Mod;
+}
+CParticleNodePinIn	$C94739B6
+{
+	SelfName = "Value";
+	Owner = "$F13EA40F";
+	ConnectedPins = {
+		"$77AFF4BD",
+	};
+}
+CParticleNodePinIn	$84C6C7AB
+{
+	SelfName = "ValueB";
+	Owner = "$F13EA40F";
+	ConnectedPins = {
+		"$8236F55A",
+	};
+}
+CParticleNodePinOut	$804C7E76
+{
+	SelfName = "Value";
+	Owner = "$F13EA40F";
+	ConnectedPins = {
+		"$D0E75B46",
+		"$D72B7C54",
+		"$1FDFCC51",
+	};
+}
+CParticleNodePassThrough	$EF9E5635
+{
+	InputPins = {
+		"$DB67E8D9",
+	};
+	OutputPins = {
+		"$8236F55A",
+	};
+	WorkspacePosition = int2(-198, 286);
+}
+CParticleNodePinIn	$DB67E8D9
+{
+	SelfName = "Value";
+	Owner = "$EF9E5635";
+	ConnectedPins = {
+		"$CF5138CB",
+	};
+}
+CParticleNodePinOut	$8236F55A
+{
+	SelfName = "Value";
+	Owner = "$EF9E5635";
+	ConnectedPins = {
+		"$148B25B6",
+		"$84C6C7AB",
+	};
+}
+CParticleNodePassThrough	$281FB27B
+{
+	InputPins = {
+		"$99F258C3",
+	};
+	OutputPins = {
+		"$16E4C231",
+	};
+	WorkspacePosition = int2(748, 66);
+}
+CParticleNodePinIn	$99F258C3
+{
+	SelfName = "Value";
+	Owner = "$281FB27B";
+	ConnectedPins = {
+		"$41D8EB58",
+	};
+}
+CParticleNodePinOut	$16E4C231
+{
+	SelfName = "Value";
+	Owner = "$281FB27B";
+	ConnectedPins = {
+		"$870CB6B6",
+		"$9E22CE73",
+	};
 }

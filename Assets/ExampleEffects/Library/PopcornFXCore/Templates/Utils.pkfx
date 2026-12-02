@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CParticleEffect	$6B70D015
 {
 	LayerGraph = "$81861AB7";
@@ -98,6 +98,7 @@ CEditorAssetEffect	$96CD1EC2
 	Camera3Orientation = float3(0.0000000e+00, 0.0000000e+00, 0.0000000e+00);
 	Camera3Fov = 9.0000000e+01;
 	Backdrops_Scene = "$00269EC3";
+	Backdrops_SpawnRig = "$1057900F";
 }
 CParticleNodeGraph	$B660FBF9
 {
@@ -11745,9 +11746,9 @@ CParticleNodeTemplate	$709C301D
 		"$EC3A87CC",
 		"$3FE213E1",
 		"$51CEF63D",
+		"$82A5E00C",
 		"$D1889C7F",
 		"$2277C9C2",
-		"$82A5E00C",
 		"$331AD03E",
 		"$2CFAD1B7",
 		"$00BB3D96",
@@ -15084,6 +15085,7 @@ CParticleNodeRendererBillboard	$711CECD8
 		"$7DC4D0B9",
 		"$5627485C",
 		"$4047A7CD",
+		"$A716563D",
 		"$061E7A91",
 		"$FEAEBFCE",
 		"$4DB12526",
@@ -16209,6 +16211,7 @@ CEditorBackdropList	$00269EC3
 		"$347F3BAA",
 		"$4A35ED4E",
 	};
+	RootKind = Scene;
 }
 CEditorBackdropBackground	$69D57342
 {
@@ -16231,6 +16234,7 @@ CEditorBackdropMesh	$CF880096
 }
 CEditorBackdropDirectionalLight	$C9F5C011
 {
+	LocalOrientation = float3(0.0000000e+00, -0.0000000e+00, 4.4999992e+01);
 }
 CEditorBackdropSound	$B34D67A8
 {
@@ -26940,6 +26944,7 @@ CParticleNodePinOut	$7C33CE37
 CEditorBackdropSpotLight	$0B148219
 {
 	Enabled = false;
+	LocalPosition = float3(0.0000000e+00, 5.0000000e+00, 0.0000000e+00);
 }
 CParticleNodeGraph	$512C71C6
 {
@@ -33374,6 +33379,7 @@ CParticleNodePinIn	$7C2A4FCF
 	Visible = false;
 	Owner = "$519389D6";
 	BaseType = int;
+	ValueI = int4(1, 0, 0, 0);
 }
 CParticleNodePinIn	$CE3952A9
 {
@@ -33399,8 +33405,8 @@ CParticleNodeTemplate	$7C782744
 		"$4076CDC0",
 		"$22AF41E9",
 		"$34659484",
-		"$77FA9C57",
 		"$85DC3031",
+		"$77FA9C57",
 		"$D2F8F85A",
 		"$EDFE1F00",
 	};
@@ -33549,4 +33555,22 @@ CParticleNodePinOut	$1CCDA4F0
 	ConnectedPins = {
 		"$8C3E84C8",
 	};
+}
+CEditorBackdropList	$1057900F
+{
+	Children = {
+		"$F551587E",
+	};
+	RootKind = SpawnRig;
+}
+CEditorBackdropEffect	$F551587E
+{
+}
+CParticleNodePinIn	$A716563D
+{
+	SelfName = "Atlas.Trimming";
+	Type = bool;
+	Visible = false;
+	Owner = "$711CECD8";
+	BaseType = bool;
 }

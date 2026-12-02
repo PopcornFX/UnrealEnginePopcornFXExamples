@@ -118,7 +118,7 @@ void    FragmentMain(IN(SFragmentInput) fInput, OUT(SFragmentOutput) fOutput FS_
 	diffuseColor *= fInput.fragColor0;
 #endif
 #		if	defined(HAS_AlphaRemap)
-	ApplyDiffuse(fSurf, fGeom, diffuseColor, fInput.fragAlphaRemap_AlphaRemapCursor FS_PARAMS);
+	ApplyDiffuse(fSurf, fGeom, diffuseColor, fInput.fragAlphaRemap_Cursor FS_PARAMS);
 #		elif defined(HAS_UVDistortions)
 	ApplyDiffuse(fSurf, fGeom, fMaskDist, diffuseColor FS_PARAMS);
 #		else

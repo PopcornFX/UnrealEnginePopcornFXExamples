@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CParticleEffect	$D857A09F
 {
 	LayerGraph = "$9154DFA0";
@@ -21,6 +21,7 @@ CEditorAssetEffect	$4B933A29
 	Camera3Orientation = float3(0.0000000e+00, 0.0000000e+00, 0.0000000e+00);
 	Camera3Fov = 9.0000000e+01;
 	Backdrops_Scene = "$00269EC3";
+	Backdrops_SpawnRig = "$0B148219";
 }
 CParticleNodeGraph	$9154DFA0
 {
@@ -568,6 +569,7 @@ CParticleNodeTemplate	$08509DD1
 	WorkspacePosition = int2(352, -110);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$7858F8EF
 {
@@ -1871,6 +1873,7 @@ CEditorBackdropList	$00269EC3
 		"$347F3BAA",
 		"$1057900F",
 	};
+	RootKind = Scene;
 }
 CEditorBackdropBackground	$69D57342
 {
@@ -1893,12 +1896,12 @@ CEditorBackdropMesh	$CF880096
 	MeshPath = "Library/Persistant Studios/Common/Meshes/DemoDisplay_Base01.FBX";
 	Roughness = 5.0000000e-01;
 	CastShadows = true;
-	Position = float3(0.0000000e+00, -2.0000000e-01, 0.0000000e+00);
+	LocalPosition = float3(0.0000000e+00, -2.0000000e-01, 0.0000000e+00);
 }
 CEditorBackdropDirectionalLight	$C9F5C011
 {
-	Direction = float3(1.0000000e+00, -1.0000000e+00, -5.0000000e-01);
 	Intensity = 3.0000001e-01;
+	LocalOrientation = float3(1.9653824e+01, -7.6622567e+00, 4.2273689e+01);
 }
 CEditorBackdropSound	$B34D67A8
 {
@@ -2060,6 +2063,7 @@ CEditorBackdropFrameExporter	$1057900F
 CEditorBackdropSpotLight	$F551587E
 {
 	Enabled = false;
+	LocalPosition = float3(0.0000000e+00, 5.0000000e+00, 0.0000000e+00);
 }
 CParticleNodePinIn	$AD5F20EC
 {
@@ -2165,4 +2169,14 @@ CParticleNodePinIn	$613FF148
 	Owner = "$9B02AAA6";
 	BaseType = bool;
 	ValueB = bool4(true, false, false, false);
+}
+CEditorBackdropList	$0B148219
+{
+	Children = {
+		"$41FACE50",
+	};
+	RootKind = SpawnRig;
+}
+CEditorBackdropEffect	$41FACE50
+{
 }

@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CParticleEffect	$6B70D015
 {
 	LayerGraph = "$81861AB7";
@@ -56,6 +56,7 @@ CEditorAssetEffect	$41EED1A4
 	Camera3Orientation = float3(0.0000000e+00, 0.0000000e+00, 0.0000000e+00);
 	Camera3Fov = 9.0000000e+01;
 	Backdrops_Scene = "$69D57342";
+	Backdrops_SpawnRig = "$00269EC3";
 }
 CParticleNodeSetLife	$D734A95F
 {
@@ -176,6 +177,7 @@ CParticleNodeTemplate	$5A5BD1DE
 	WorkspacePosition = int2(66, 0);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$94DB7335
 {
@@ -315,6 +317,7 @@ CEditorBackdropList	$69D57342
 		"$0A554EB5",
 		"$F551587E",
 	};
+	RootKind = Scene;
 }
 CEditorBackdropBackground	$F57D922D
 {
@@ -339,8 +342,8 @@ CEditorBackdropMesh	$C9F5C011
 }
 CEditorBackdropDirectionalLight	$B34D67A8
 {
-	Direction = float3(1.0000000e+00, -1.0000000e+00, -5.0000000e-01);
 	Intensity = 3.0000001e-01;
+	LocalOrientation = float3(1.9653824e+01, -7.6622567e+00, 4.2273689e+01);
 }
 CEditorBackdropSound	$28CECB8B
 {
@@ -442,6 +445,7 @@ CEditorBackdropFrameExporter	$F551587E
 CEditorBackdropSpotLight	$0B148219
 {
 	Enabled = false;
+	LocalPosition = float3(0.0000000e+00, 5.0000000e+00, 0.0000000e+00);
 }
 CParticleNodePinIn	$2774F019
 {
@@ -484,6 +488,7 @@ CParticleNodeTemplate	$A1CFEE7B
 	WorkspacePosition = int2(66, 220);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$98B46357
 {
@@ -737,6 +742,7 @@ CParticleNodeLayer	$97DE9D17
 	};
 	WorkspacePosition = int2(462, 220);
 	NodeGraph = "$CB16EED4";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$95AE8F94
 {
@@ -1861,6 +1867,7 @@ CParticleNodeTemplate	$F1C5F4EF
 	WorkspacePosition = int2(66, -220);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$2110D785
 {
@@ -7836,4 +7843,14 @@ CParticleNodePinIn	$BB013656
 	Owner = "$29B68FF3";
 	BaseType = int;
 	ValueI = int4(3, 0, 0, 0);
+}
+CEditorBackdropList	$00269EC3
+{
+	Children = {
+		"$41FACE50",
+	};
+	RootKind = SpawnRig;
+}
+CEditorBackdropEffect	$41FACE50
+{
 }

@@ -1,4 +1,4 @@
-Version = 2.25.0.27466;
+Version = 2.26.0.29350;
 CParticleEffect	$6B70D015
 {
 	LayerGraph = "$81861AB7";
@@ -42,6 +42,7 @@ CEditorAssetEffect	$41EED1A4
 	Camera3Orientation = float3(0.0000000e+00, 0.0000000e+00, 0.0000000e+00);
 	Camera3Fov = 9.0000000e+01;
 	Backdrops_Scene = "$69D57342";
+	Backdrops_SpawnRig = "$41FACE50";
 }
 CParticleNodeRendererBillboard	$8F7A985A
 {
@@ -339,9 +340,9 @@ CParticleNodeTemplate	$5A5BD1DE
 		"$3FB45D67",
 		"$8BA95130",
 		"$8058C653",
+		"$59DA6D2D",
 		"$E32FF502",
 		"$AF847D19",
-		"$59DA6D2D",
 		"$6E65A36D",
 		"$A0A649A7",
 		"$018ED9CF",
@@ -354,6 +355,7 @@ CParticleNodeTemplate	$5A5BD1DE
 	WorkspacePosition = int2(66, 0);
 	SubGraphFilePath = "Library/PopcornFXCore/Templates/Events.pkfx";
 	SubGraphName = "EventMultiplier";
+	PreferredSimLocation = CPU;
 }
 CParticleNodePinIn	$94DB7335
 {
@@ -826,6 +828,7 @@ CEditorBackdropList	$69D57342
 		"$0A554EB5",
 		"$F551587E",
 	};
+	RootKind = Scene;
 }
 CEditorBackdropBackground	$F57D922D
 {
@@ -847,6 +850,7 @@ CEditorBackdropMesh	$C9F5C011
 }
 CEditorBackdropDirectionalLight	$B34D67A8
 {
+	LocalOrientation = float3(0.0000000e+00, -0.0000000e+00, 4.4999992e+01);
 }
 CEditorBackdropSound	$28CECB8B
 {
@@ -1655,6 +1659,7 @@ CParticleNodePinOut	$2529B959
 CEditorBackdropSpotLight	$0B148219
 {
 	Enabled = false;
+	LocalPosition = float3(0.0000000e+00, 5.0000000e+00, 0.0000000e+00);
 }
 CParticleNodePinOut	$A9FBE910
 {
@@ -1931,4 +1936,14 @@ CParticleNodePinIn	$02F81528
 	Visible = false;
 	Owner = "$8F7A985A";
 	BaseType = float2;
+}
+CEditorBackdropList	$41FACE50
+{
+	Children = {
+		"$93476353",
+	};
+	RootKind = SpawnRig;
+}
+CEditorBackdropEffect	$93476353
+{
 }
